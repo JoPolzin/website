@@ -1,14 +1,22 @@
-html, body {
-    height: 100%;
+html {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    overscroll-behavior: none;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 body {
-    border: 2px solid black;
+    margin: 0;
+    padding: 0;
     display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
     flex-direction: column;
+    border: 2px solid black;
     font-family: Arial, sans-serif;
     background-color: #ccc;
     color: #333;
@@ -40,14 +48,13 @@ header h2 {
 }
 
 .content {
-    flex: 1;                        
+    flex: 1 0 auto;                       
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 800px) minmax(120px, 1fr);
     margin-top: 2rem;
     margin-bottom: 2rem;
-    align-items: start;
-    padding: 0 1rem;
     align-items: stretch;
+    padding: 0 1rem;
 }
 
 nav {
@@ -198,8 +205,14 @@ div.logo-paragraph img {
   margin: 1.2rem;
 }
 
-div.logo-paragraphh p {
-  margin: 0rem;                
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+div.logo-paragraph img.animated {
+  animation: rotate 1s linear both;
+  animation-timeline: scroll(root block);
 }
 
 section img { max-width: 100%; height: auto; }
